@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 365
+    },
+    "auditLog": "E:\\personalProject\\pci-compliance-server\\logs\\.audit-audit.json",
+    "files": [
+        {
+            "date": 1760371200771,
+            "name": "E:\\personalProject\\pci-compliance-server\\logs\\audit-2025-10-13.log",
+            "hash": "b9a3e84d10435f889183ad05a9c3865b2abbc192f7edc75ee1ca175ddc6503f2"
+        }
+    ],
+    "hashType": "sha256"
+}

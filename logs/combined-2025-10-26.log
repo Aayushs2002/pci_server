@@ -1,0 +1,29 @@
+{"level":"info","message":"Database initialized successfully","service":"pci-compliance-server","timestamp":"2025-10-26 18:36:26"}
+{"level":"info","message":"WebSocket server initialized","service":"pci-compliance-server","timestamp":"2025-10-26 18:36:26"}
+{"level":"info","message":"PCI Compliance Server started","service":"pci-compliance-server","timestamp":"2025-10-26 18:36:26"}
+{"level":"info","message":"HTTP Server listening on http://0.0.0.0:3001","service":"pci-compliance-server","timestamp":"2025-10-26 18:36:26"}
+{"level":"info","message":"Environment: development","service":"pci-compliance-server","timestamp":"2025-10-26 18:36:26"}
+{"level":"info","message":"WebSocket client connected: hJj9jrm-4nWI03WLAAAB","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:01"}
+{"level":"info","message":"GUI client hJj9jrm-4nWI03WLAAAB joined for updates","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:01"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:02"}
+{"level":"info","message":"127.0.0.1 - - [26/Oct/2025:12:59:02 +0000] \"GET /api/agents HTTP/1.1\" 200 484 \"http://localhost:3000/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\"","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:02"}
+{"level":"info","message":"WebSocket client disconnected: hJj9jrm-4nWI03WLAAAB","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:11"}
+{"level":"info","message":"WebSocket client connected: 6EryfZJo-GV1H-TsAAAD","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:11"}
+{"level":"info","message":"GUI client 6EryfZJo-GV1H-TsAAAD joined for updates","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:11"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:11"}
+{"level":"info","message":"127.0.0.1 - - [26/Oct/2025:12:59:11 +0000] \"GET /api/agents HTTP/1.1\" 304 - \"http://localhost:3000/\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36\"","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:11"}
+{"level":"info","message":"WebSocket client connected: wGbpDayNqTR9QQb2AAAF","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:43"}
+{"level":"info","message":"GUI client wGbpDayNqTR9QQb2AAAF joined for updates","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:43"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:44"}
+{"level":"info","message":"127.0.0.1 - - [26/Oct/2025:12:59:44 +0000] \"GET /api/agents HTTP/1.1\" 200 484 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) pci-compliance-gui/1.0.0 Chrome/114.0.5735.289 Electron/25.9.8 Safari/537.36\"","service":"pci-compliance-server","timestamp":"2025-10-26 18:44:44"}
+{"level":"info","message":"WebSocket client disconnected: wGbpDayNqTR9QQb2AAAF","service":"pci-compliance-server","timestamp":"2025-10-26 18:48:31"}
+{"level":"info","message":"WebSocket client connected: HSZKyv0m5yD9POoWAAAH","service":"pci-compliance-server","timestamp":"2025-10-26 18:49:20"}
+{"level":"info","message":"GUI client HSZKyv0m5yD9POoWAAAH joined for updates","service":"pci-compliance-server","timestamp":"2025-10-26 18:49:20"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-10-26 18:49:20"}
+{"level":"info","message":"127.0.0.1 - - [26/Oct/2025:13:04:20 +0000] \"GET /api/agents HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) pci-compliance-gui/1.0.0 Chrome/114.0.5735.289 Electron/25.9.8 Safari/537.36\"","service":"pci-compliance-server","timestamp":"2025-10-26 18:49:20"}
+{"level":"info","message":"WebSocket client disconnected: HSZKyv0m5yD9POoWAAAH","service":"pci-compliance-server","timestamp":"2025-10-26 18:49:29"}
+{"level":"info","message":"WebSocket client connected: cMSyI60_G1AeexCeAAAJ","service":"pci-compliance-server","timestamp":"2025-10-26 18:49:29"}
+{"level":"info","message":"GUI client cMSyI60_G1AeexCeAAAJ joined for updates","service":"pci-compliance-server","timestamp":"2025-10-26 18:49:29"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-10-26 18:49:29"}
+{"level":"info","message":"127.0.0.1 - - [26/Oct/2025:13:04:29 +0000] \"GET /api/agents HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) pci-compliance-gui/1.0.0 Chrome/114.0.5735.289 Electron/25.9.8 Safari/537.36\"","service":"pci-compliance-server","timestamp":"2025-10-26 18:49:29"}
+{"level":"info","message":"WebSocket client disconnected: 6EryfZJo-GV1H-TsAAAD","service":"pci-compliance-server","timestamp":"2025-10-26 18:50:03"}
