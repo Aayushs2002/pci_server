@@ -1,0 +1,43 @@
+{"address":"127.0.0.1","code":"ECONNREFUSED","errno":-4078,"fatal":true,"level":"error","message":"Database initialization failed: connect ECONNREFUSED 127.0.0.1:3306","port":3306,"service":"pci-compliance-server","stack":"Error: connect ECONNREFUSED 127.0.0.1:3306\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1634:16)","syscall":"connect","timestamp":"2025-12-09 19:58:48"}
+{"level":"info","message":"Database initialized successfully","service":"pci-compliance-server","timestamp":"2025-12-09 20:01:30"}
+{"level":"info","message":"WebSocket server initialized","service":"pci-compliance-server","timestamp":"2025-12-09 20:01:30"}
+{"level":"info","message":"PCI Compliance Server started","service":"pci-compliance-server","timestamp":"2025-12-09 20:01:30"}
+{"level":"info","message":"HTTP Server listening on http://0.0.0.0:3001","service":"pci-compliance-server","timestamp":"2025-12-09 20:01:30"}
+{"level":"info","message":"Environment: development","service":"pci-compliance-server","timestamp":"2025-12-09 20:01:30"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:18:34 +0000] \"GET /api/auth/verify HTTP/1.1\" 304 - \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:03:34"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:18:34 +0000] \"GET /api/auth/verify HTTP/1.1\" 304 - \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:03:34"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-12-09 20:03:40"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-12-09 20:03:40"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-12-09 20:03:40"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-12-09 20:03:40"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:18:40 +0000] \"GET /api/deployment/stats HTTP/1.1\" 200 109 \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:03:40"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:18:40 +0000] \"GET /api/deployment/stats HTTP/1.1\" 200 109 \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:03:40"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:18:40 +0000] \"GET /api/deployment HTTP/1.1\" 200 558 \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:03:40"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:18:40 +0000] \"GET /api/deployment HTTP/1.1\" 200 558 \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:03:40"}
+{"level":"info","message":"WebSocket client connected: 1JS5d0qCinFqMCDdAAAC","service":"pci-compliance-server","timestamp":"2025-12-09 20:03:40"}
+{"level":"info","message":"GUI client 1JS5d0qCinFqMCDdAAAC joined for updates","service":"pci-compliance-server","timestamp":"2025-12-09 20:03:40"}
+{"level":"info","message":"Database initialized successfully","service":"pci-compliance-server","timestamp":"2025-12-09 20:29:33"}
+{"level":"info","message":"WebSocket server initialized","service":"pci-compliance-server","timestamp":"2025-12-09 20:29:34"}
+{"level":"info","message":"PCI Compliance Server started","service":"pci-compliance-server","timestamp":"2025-12-09 20:29:34"}
+{"level":"info","message":"HTTP Server listening on http://0.0.0.0:3001","service":"pci-compliance-server","timestamp":"2025-12-09 20:29:34"}
+{"level":"info","message":"Environment: development","service":"pci-compliance-server","timestamp":"2025-12-09 20:29:34"}
+{"level":"info","message":"WebSocket client connected: xKYUE09DUNGaUw2HAAAB","service":"pci-compliance-server","timestamp":"2025-12-09 20:29:34"}
+{"level":"info","message":"GUI client xKYUE09DUNGaUw2HAAAB joined for updates","service":"pci-compliance-server","timestamp":"2025-12-09 20:29:34"}
+{"level":"info","message":"WebSocket client disconnected: xKYUE09DUNGaUw2HAAAB","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:40"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:40"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:50:40 +0000] \"GET /api/agents HTTP/1.1\" 200 505 \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:40"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:40"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:50:40 +0000] \"GET /api/agents HTTP/1.1\" 304 - \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:40"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:46"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:46"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:50:46 +0000] \"GET /api/deployment HTTP/1.1\" 304 - \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:46"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:50:46 +0000] \"GET /api/deployment/stats HTTP/1.1\" 304 - \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:46"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:46"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:46"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:50:46 +0000] \"GET /api/deployment/stats HTTP/1.1\" 200 109 \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:46"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:50:46 +0000] \"GET /api/deployment HTTP/1.1\" 200 558 \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:46"}
+{"level":"info","message":"WebSocket client connected: HguYjNYoQK9ApQsqAAAE","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:46"}
+{"level":"info","message":"GUI client HguYjNYoQK9ApQsqAAAE joined for updates","service":"pci-compliance-server","timestamp":"2025-12-09 20:35:46"}
+{"level":"warn","message":"Authentication skipped in development mode","service":"pci-compliance-server","timestamp":"2025-12-09 20:36:39"}
+{"filename":"pci-compliance-agent-1.0.0-linux-x64.tar.gz","ip":"192.168.56.1","level":"info","message":"Agent installer downloaded","service":"pci-compliance-server","size":6879219,"timestamp":"2025-12-09 20:36:39","userAgent":"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0"}
+{"level":"info","message":"192.168.56.1 - - [09/Dec/2025:14:51:40 +0000] \"GET /api/deployment/download/pci-compliance-agent-1.0.0-linux-x64.tar.gz HTTP/1.1\" 200 - \"http://192.168.56.1:3000/\" \"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0\"","service":"pci-compliance-server","timestamp":"2025-12-09 20:36:40"}

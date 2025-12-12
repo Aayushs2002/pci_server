@@ -129,6 +129,83 @@ router.get('/download/:filename', async (req, res) => {
 });
 
 /**
+ * Auto-download installer for client's platform
+ */
+router.get('/download-auto', async (req, res) => {
+  try {
+    const userAgent = req.get('user-agent') || '';
+    
+    // Detect client platform from User-Agent
+    let clientPlatform = 'unknown';
+    if (userAgent.includes('Windows') || userAgent.includes('Win')) {
+      clientPlatform = 'windows';
+    } else if (userAgent.includes('Linux') || userAgent.includes('X11')) {
+      clientPlatform = 'linux';
+    } else if (userAgent.includes('Mac')) {
+      clientPlatform = 'macos';
+    }
+
+    logger.info('Auto-download requested', {
+      userAgent,
+      detectedPlatform: clientPlatform,
+      ip: req.ip
+    });
+
+    // Get list of installers
+    const files = await fs.readdir(INSTALLERS_PATH);
+    
+    // Find matching installer for the platform
+    let selectedFile = null;
+    
+    if (clientPlatform === 'windows') {
+      // Prefer .zip for Windows
+      selectedFile = files.find(f => f.includes('windows') && f.endsWith('.zip'));
+    } else if (clientPlatform === 'linux') {
+      // Prefer .rpm, then .tar.gz for Linux
+      selectedFile = files.find(f => f.includes('linux') && f.endsWith('.rpm'));
+      if (!selectedFile) {
+        selectedFile = files.find(f => f.includes('linux') && f.endsWith('.tar.gz'));
+      }
+    } else if (clientPlatform === 'macos') {
+      selectedFile = files.find(f => f.includes('macos'));
+    }
+
+    if (!selectedFile) {
+      // If no exact match, try to find any installer
+      const anyInstaller = files.find(f => f.match(/\.(zip|tar\.gz|rpm|deb)$/));
+      
+      if (anyInstaller) {
+        logger.warn('No installer found for detected platform, using available installer', {
+          detectedPlatform: clientPlatform,
+          selectedFile: anyInstaller
+        });
+        return res.redirect(`/api/deployment/download/${anyInstaller}`);
+      }
+      
+      return res.status(404).json({
+        error: 'No installer found for your platform',
+        detectedPlatform: clientPlatform,
+        message: clientPlatform === 'linux' 
+          ? 'Linux packages require Docker Desktop to be running on the server. Please start Docker and rebuild, or download the Windows installer and build Linux packages locally.'
+          : 'No suitable installer available for your platform.',
+        availableInstallers: files.filter(f => f.match(/\.(zip|tar\.gz|rpm|deb)$/))
+      });
+    }
+
+    // Redirect to the specific download
+    res.redirect(`/api/deployment/download/${selectedFile}`);
+
+  } catch (error) {
+    logger.error('Auto-download failed:', error);
+    res.status(500).json({
+      error: 'Auto-download failed',
+      message: error.message
+    });
+  }
+});
+
+
+/**
  * Get deployment instructions for a platform
  */
 router.get('/instructions/:platform', (req, res) => {
@@ -235,7 +312,29 @@ router.post('/build', async (req, res) => {
 
     // Execute build script asynchronously
     const { spawn } = require('child_process');
-    const buildProcess = spawn('python', ['-u', buildScript], {
+    
+    // Determine which build script to use
+    // Use cross-platform builder if available, otherwise fall back to platform-specific
+    const crossPlatformScript = path.join(agentPath, 'build_cross_platform.py');
+    const regularBuildScript = path.join(agentPath, 'build_agent.py');
+    
+    let scriptToUse = regularBuildScript;
+    let buildArgs = ['-u'];
+    
+    try {
+      await fs.access(crossPlatformScript);
+      scriptToUse = crossPlatformScript;
+      buildArgs.push(crossPlatformScript, '--skip-confirm');
+      logger.info('Using cross-platform build script for Windows + Linux (RPM) builds');
+    } catch {
+      buildArgs.push(regularBuildScript);
+      logger.info('Using platform-specific build script');
+    }
+    
+    // Use python3 on Linux/Mac, python on Windows
+    const pythonCmd = process.platform === 'win32' ? 'python' : 'python3';
+    
+    const buildProcess = spawn(pythonCmd, buildArgs, {
       cwd: agentPath,
       stdio: 'pipe',
       shell: true

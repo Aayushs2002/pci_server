@@ -86,16 +86,26 @@ router.post('/:agentId/scan/start', async (req, res) => {
   const { directories, operator, configuration } = req.body;
   
   try {
+    logger.info(`=== Scan Start Request ===`);
+    logger.info(`Agent ID: ${agentId}`);
+    logger.info(`Operator: ${operator}`);
+    logger.info(`Directories: ${JSON.stringify(directories)}`);
+    logger.info(`Configuration: ${JSON.stringify(configuration)}`);
+    
     // Broadcast scan start command via WebSocket
     const io = req.app.get('io');
     if (io) {
-      io.to(`agent-${agentId}`).emit('scan-command', {
+      const scanCommand = {
         action: 'start',
         directories,
         operator,
         configuration,
         timestamp: new Date().toISOString()
-      });
+      };
+      
+      logger.info(`Emitting scan-command to agent-${agentId}:`, JSON.stringify(scanCommand));
+      
+      io.to(`agent-${agentId}`).emit('scan-command', scanCommand);
       
       // Notify GUI about scan start
       io.to('gui-updates').emit('agent-scan-started', {
@@ -104,12 +114,17 @@ router.post('/:agentId/scan/start', async (req, res) => {
         directories,
         timestamp: new Date().toISOString()
       });
+      
+      logger.info(`Scan command sent successfully`);
+    } else {
+      logger.warn('Socket.IO instance not available');
     }
     
     res.json({
       success: true,
       message: 'Scan start command sent to agent',
       agentId,
+      directories,
       timestamp: new Date().toISOString()
     });
     
@@ -195,6 +210,89 @@ router.get('/:agentId/scan/status', async (req, res) => {
 });
 
 /**
+ * Get available directories from agent
+ */
+router.get('/:agentId/directories', async (req, res) => {
+  const { agentId } = req.params;
+  
+  try {
+    const db = getDB();
+    const agent = await db('agents')
+      .where('agent_id', agentId)
+      .first();
+
+    if (!agent) {
+      return res.status(404).json({
+        success: false,
+        error: 'Agent not found'
+      });
+    }
+
+    // Parse OS info to determine platform
+    const osInfo = JSON.parse(agent.os_info || '{}');
+    const platform = osInfo.system || 'Unknown';
+    
+    // Return platform-appropriate directories
+    let directories = [];
+    
+    if (platform.toLowerCase().includes('windows')) {
+      // Windows directories - include all common drives and folders
+      directories = [
+        'C:\\',
+        'C:\\Users',
+        'C:\\ProgramData',
+        'C:\\Program Files',
+        'C:\\Program Files (x86)',
+        'C:\\Windows',
+        'C:\\Windows\\Temp',
+        'C:\\inetpub',
+        'C:\\xampp',
+        'C:\\Apache',
+        'C:\\nginx',
+        'D:\\',
+        'E:\\',
+        'F:\\',
+        'G:\\',
+        'H:\\'
+      ];
+    } else {
+      // Linux/Unix directories
+      directories = [
+        '/',
+        '/home',
+        '/root',
+        '/var',
+        '/var/www',
+        '/var/log',
+        '/etc',
+        '/opt',
+        '/tmp',
+        '/usr',
+        '/usr/local',
+        '/srv',
+        '/mnt',
+        '/media'
+      ];
+    }
+
+    res.json({
+      success: true,
+      agentId,
+      platform,
+      directories
+    });
+
+  } catch (error) {
+    logger.error('Failed to get agent directories:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to get directories',
+      message: error.message
+    });
+  }
+});
+
+/**
  * Get all agents
  */
 router.get('/', async (req, res) => {
@@ -206,12 +304,16 @@ router.get('/', async (req, res) => {
       .orderBy('last_seen', 'desc');
 
     // Parse JSON fields and add status indicators
-    const enrichedAgents = agents.map(agent => ({
-      ...agent,
-      os_info: JSON.parse(agent.os_info || '{}'),
-      is_online: new Date() - new Date(agent.last_seen) < 5 * 60 * 1000, // 5 minutes
-      last_seen_relative: getRelativeTime(agent.last_seen)
-    }));
+    const enrichedAgents = agents.map(agent => {
+      const osInfo = JSON.parse(agent.os_info || '{}');
+      return {
+        ...agent,
+        os_info: osInfo,
+        platform: osInfo.system || 'Unknown', // Extract platform for easier access
+        is_online: new Date() - new Date(agent.last_seen) < 5 * 60 * 1000, // 5 minutes
+        last_seen_relative: getRelativeTime(agent.last_seen)
+      };
+    });
 
     res.json({
       agents: enrichedAgents
@@ -250,9 +352,12 @@ router.get('/:agentId', async (req, res) => {
       .orderBy('scan_date', 'desc')
       .limit(10);
 
+    const osInfo = JSON.parse(agent.os_info || '{}');
+    
     res.json({
       ...agent,
-      os_info: JSON.parse(agent.os_info || '{}'),
+      os_info: osInfo,
+      platform: osInfo.system || 'Unknown', // Extract platform for easier access
       is_online: new Date() - new Date(agent.last_seen) < 5 * 60 * 1000,
       recent_reports: recentReports
     });

@@ -95,10 +95,11 @@ app.use(helmet({
 
 // CORS configuration
 app.use(cors({
-  origin: config.security.corsOrigin,
-  credentials: true,
+  origin: config.security.corsOrigin === '*' ? '*' : config.security.corsOrigin,
+  credentials: config.security.corsOrigin !== '*',
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'X-Client-ID']
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'X-Client-ID'],
+  exposedHeaders: ['Content-Range', 'X-Content-Range']
 }));
 
 // Compression and parsing
@@ -254,7 +255,8 @@ async function startServer() {
     if (process.env.ENABLE_WEBSOCKETS === 'true') {
       const io = new Server(server, {
         cors: {
-          origin: config.security.corsOrigin,
+          origin: config.security.corsOrigin === '*' ? '*' : config.security.corsOrigin,
+          credentials: config.security.corsOrigin !== '*',
           methods: ['GET', 'POST']
         }
       });
